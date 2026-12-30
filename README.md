@@ -2,9 +2,9 @@
 
 A small 3D network that finds papyrus sheets the public surface prediction misses where the sheets are packed tightly.
 
-![Same slice in the scan, the public mask and this network](docs/example.png)
+![Close-up: sheets missing from the public mask and marked by this network](docs/close-up.png)
 
-*One slice from the block with the median gain in each scroll, not the best one.*
+*Two close-ups, 0.75 mm wide, picked because the difference is easy to see. Top: two whole sheets that m7 leaves out.*
 
 It takes two things that the Vesuvius Challenge already publishes for many scrolls, the CT scan and the `surface-m7` mask, and returns a fuller mask. It has 11.5 million weights (23 MB), was trained for 90 minutes on a free Google Colab GPU, and also runs without a GPU: about 10 seconds for a 192³ block on four CPU cores.
 
@@ -23,6 +23,10 @@ The measure asks, for pairs of neighbouring sheets in the published meshes: does
 | sheets glued together, m7 → ours | 1.4% → 7.0% | 1.8% → 3.7% |
 
 For pairs more than 12 voxels apart it is 5.6 points better than m7 on PHerc. 139 and 9.0 on 500P2.
+
+What a typical block looks like, the one with the median gain in each scroll:
+
+![Median block of each scroll in the scan, the public mask and this network](docs/example.png)
 
 **One of our own criteria failed.** We had asked for at most 3 more points of glued sheets than m7. On PHerc. 500P2 it is 1.9, but on PHerc. 139 it is 5.6. If two sheets joined by mistake cost you more than a sheet left out, keep m7 there.
 
