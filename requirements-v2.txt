@@ -1,0 +1,7 @@
+numpy
+scipy
+torch
+numcodecs
+tifffile
+dynamic-network-architectures==0.4.5
+huggingface_hub
